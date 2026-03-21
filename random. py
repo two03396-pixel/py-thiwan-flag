@@ -1,0 +1,16 @@
+#list
+
+# variables and values
+
+name = "two"
+
+name = ["two","john","david","Joshua", "temim"]
+name.append("Pee")
+
+print(name)
+
+name.extend(["Peter","rodgers"])
+print(name)
+
+name.remove("john")
+print(name)
