@@ -1,0 +1,13 @@
+member=str(input("are you a member?"))
+bill=int(input("what is your bill?"))
+if member== "yes":
+    if bill>= 500:
+        print("20% discount")
+    else:
+        print("10% discount")
+
+else:
+    if bill >500:
+        print("5% discount")
+    else:
+        print ("no discount")
