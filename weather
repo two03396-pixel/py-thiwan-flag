@@ -1,0 +1,14 @@
+
+
+weather=str(input("what is the weather today?"))
+temperature=int(input("what is the temperature?"))
+if weather == "rainy":
+    if temperature < 20:
+        print("Wear jacket + carry umbrella")
+    else:
+        print("Carry umbrella")
+else:
+     if temperature < 20:
+         print ("Wear jacket")
+     else:  
+        print("T-shirt is fine")
