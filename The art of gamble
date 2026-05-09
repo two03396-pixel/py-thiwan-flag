@@ -5,7 +5,7 @@ name=input("Yes/No")
 print("ok Yes let us play now", name)
 print()
 print()
-score = 56
+score = 10
 
 magic_number = random.randint(1, 100000)
 
