@@ -1,0 +1,33 @@
+import random
+print ("Do you want to play a game with me")
+print()
+name=input("Yes/No")
+print("ok Yes let us play now", name)
+print()
+print()
+score = 56
+
+magic_number = random.randint(1, 100000)
+
+while True:
+    
+    guess = int(input("Guess the number 1-100"))
+    if guess == magic_number:
+        print("You win!")
+        print("Score:", score)
+        break
+
+    elif guess > magic_number:
+        score -= 1
+        print("Too high!")
+        print("Score:", score)
+
+    else:
+        score -= 1
+        print("Too low!")
+        print("Score:", score)
+
+    if score < 1:
+        print("You need to pay a fine!")
+        print("The number was:", magic_number)
+        break
