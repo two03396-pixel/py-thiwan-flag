@@ -1,0 +1,39 @@
+class Battle:
+    def __init__(self, name, level):
+        self.name = name
+        self.level = level
+        self.enemy_health = 5
+
+    def battle(self):
+        choice = input("attack or defend? ")
+
+        if choice == "attack":
+            damage = 1
+            self.enemy_health -= damage
+            self.enemy_health = max(0, self.enemy_health)
+
+            print(f"Enemy Health: {self.enemy_health}")
+
+            if self.enemy_health == 0:
+                print("You win!")
+                self.level += 1
+                print("Level Up!")
+                print("Level:", self.level)
+
+        elif choice == "defend":
+            print(self.name, "blocks the attack!")
+            print("You defended successfully!")
+
+        else:
+            print("You lost!")
+
+
+player = Battle("you", 1)
+
+while player.enemy_health > 0:
+    player.battle()
+
+enemy = Battle("Goblin", 1)
+enemy.battle()
+
+
