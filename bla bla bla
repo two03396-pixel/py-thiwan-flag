@@ -1,0 +1,23 @@
+# fruits = ["apple", "banana", "cherry"]
+
+# try:
+#     user_choice = 5
+#     print(fruits[user_choice])
+# except IndexError:
+#     print("That choice is out of range!")
+
+
+
+# try:
+#     file = open("secret_plans.txt", "r")
+# except FileNotFoundError:
+#     print("The requested file does not exist.")
+
+
+
+# try:
+#     result = 'apple' + 5
+# except TypeError:
+#     print("You cannot combine those two data types.")
+
+
