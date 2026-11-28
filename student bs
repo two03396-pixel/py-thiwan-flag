@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Registration Challenge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Animated Deep Purple & Plum-Magenta Backdrop */
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(135deg, #1b0b33, #2b134d, #481759, #250e42, #591c63);
+      background-size: 300% 300%;
+      animation: gradientFlow 12s ease infinite;
+      color: #f3ebff;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    @keyframes gradientFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Drifting Ambient Glow Orbs */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(85px);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .orb-1 {
+      width: 340px;
+      height: 340px;
+      background: rgba(162, 28, 175, 0.35);
+      top: -90px;
+      left: -80px;
+      animation: floatOrbOne 11s ease-in-out infinite alternate;
+    }
+
+    .orb-2 {
+      width: 380px;
+      height: 380px;
+      background: rgba(107, 33, 168, 0.45);
+      bottom: -110px;
+      right: -80px;
+      animation: floatOrbTwo 14s ease-in-out infinite alternate;
+    }
+
+    .orb-3 {
+      width: 260px;
+      height: 260px;
+      background: rgba(192, 38, 211, 0.25);
+      top: 45%;
+      left: 58%;
+      animation: floatOrbThree 9s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatOrbOne {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(55px, 65px) scale(1.15); }
+    }
+
+    @keyframes floatOrbTwo {
+      0% { transform: translate(0, 0) scale(1.05); }
+      100% { transform: translate(-65px, -50px) scale(0.92); }
+    }
+
+    @keyframes floatOrbThree {
+      0% { transform: translate(0, 0) scale(0.95); }
+      100% { transform: translate(-45px, 40px) scale(1.12); }
+    }
+
+    /* Floating Glass-Purple Card Container */
+    .card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 520px;
+      background: rgba(45, 19, 79, 0.88);
+      backdrop-filter: blur(18px);
+      border-radius: 22px;
+      padding: 2.25rem 2rem;
+      border: 1px solid rgba(216, 180, 254, 0.22);
+      box-shadow: 0 24px 55px rgba(10, 3, 22, 0.65), 0 0 32px rgba(162, 28, 175, 0.22);
+      overflow: hidden;
+      animation: cardHoverFloat 6s ease-in-out infinite;
+    }
+
+    @keyframes cardHoverFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    /* Animated Shimmer Accent Bar */
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, #6b21a8, #c026d3, #9333ea, #d946ef, #6b21a8);
+      background-size: 200% 100%;
+      animation: shimmerBar 4s linear infinite;
+    }
+
+    @keyframes shimmerBar {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+
+    .header {
+      margin-bottom: 1.65rem;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #f5d0fe;
+      background: rgba(162, 28, 175, 0.35);
+      border: 1px solid rgba(232, 121, 249, 0.4);
+      padding: 0.32rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.7rem;
+    }
+
+    .header h1 {
+      font-size: 1.68rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: #ffffff;
+      margin-bottom: 0.3rem;
+    }
+
+    .header p {
+      font-size: 0.92rem;
+      color: #d5c7e8;
+      line-height: 1.48;
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .group-label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #e9d5ff;
+      margin-bottom: 0.48rem;
+    }
+
+    /* Text Input & Dropdown Select */
+    input[type="text"],
+    select {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: #ffffff;
+      background-color: rgba(27, 10, 51, 0.82);
+      border: 1.5px solid rgba(192, 132, 252, 0.28);
+      border-radius: 13px;
+      padding: 0.78rem 0.95rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    input[type="text"]::placeholder {
+      color: #9e86bd;
+    }
+
+    input[type="text"]:focus,
+    select:focus {
+      outline: none;
+      background-color: rgba(34, 13, 64, 0.96);
+      border-color: #d946ef;
+      box-shadow: 0 0 0 3.5px rgba(217, 70, 239, 0.25);
+    }
+
+    select option {
+      background-color: #261045;
+      color: #ffffff;
+    }
+
+    /* Styled Radio & Checkbox Option Pills */
+    .options-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.6rem;
+    }
+
+    .options-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.6rem;
+    }
+
+    @media (max-width: 460px) {
+      .options-grid-3,
+      .options-grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .option-pill {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: rgba(27, 10, 51, 0.78);
+      border: 1.5px solid rgba(192, 132, 252, 0.24);
+      border-radius: 12px;
+      padding: 0.65rem 0.8rem;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: #f3ebff;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.14s ease;
+      user-select: none;
+    }
+
+    .option-pill:hover {
+      border-color: rgba(217, 70, 239, 0.6);
+      background: rgba(58, 23, 94, 0.65);
+      transform: translateY(-1px);
+    }
+
+    .option-pill input[type="radio"],
+    .option-pill input[type="checkbox"] {
+      accent-color: #d946ef;
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .option-pill:has(input:checked) {
+      border-color: #e879f9;
+      background: rgba(134, 25, 143, 0.35);
+      box-shadow: 0 0 14px rgba(192, 38, 211, 0.25);
+    }
+
+    /* Animated Plum-Magenta Register Button */
+    button[type="submit"] {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      margin-top: 0.45rem;
+      padding: 0.9rem 1.25rem;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: #ffffff;
+      background: linear-gradient(90deg, #581c87, #86198f, #a21caf, #6b21a8);
+      background-size: 200% 100%;
+      border: 1px solid rgba(240, 171, 252, 0.35);
+      border-radius: 13px;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(134, 25, 143, 0.45);
+      transition: transform 0.16s ease, box-shadow 0.22s ease, background-position 0.4s ease;
+    }
+
+    button[type="submit"]:hover {
+      background-position: 100% 50%;
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(192, 38, 211, 0.55);
+    }
+
+    button[type="submit"]:active {
+      transform: translateY(0);
+    }
+
+    
+    #resultArea {
+      display: none;
+      margin-top: 1.2rem;
+      padding: 0.92rem 1rem;
+      border-radius: 13px;
+      font-size: 0.91rem;
+      font-weight: 600;
+      line-height: 1.5;
+      animation: fadeSlideIn 0.25s ease-out;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    #resultArea.error {
+      display: block;
+      background: rgba(131, 24, 67, 0.55);
+      color: #fbcfe8;
+      border: 1.5px solid #f472b6;
+      box-shadow: 0 6px 18px rgba(244, 114, 182, 0.22);
+    }
+
+    #resultArea.success {
+      display: block;
+      background: rgba(76, 29, 149, 0.55);
+      color: #f3e8ff;
+      border: 1.5px solid #c084fc;
+      box-shadow: 0 6px 18px rgba(192, 132, 252, 0.25);
+    }
+
+   
+    .popup-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 5, 31, 0.74);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .popup-overlay.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .popup-modal {
+      position: relative;
+      width: 100%;
+      max-width: 400px;
+      background: linear-gradient(160deg, #3a175e 0%, #261045 100%);
+      border: 1.5px solid rgba(217, 70, 239, 0.55);
+      border-radius: 22px;
+      padding: 2rem 1.75rem 1.75rem;
+      text-align: center;
+      box-shadow: 0 25px 60px rgba(10, 3, 22, 0.85), 0 0 36px rgba(192, 38, 211, 0.4);
+      transform: scale(0.84) translateY(18px);
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow: hidden;
+    }
+
+    .popup-overlay.show .popup-modal {
+      transform: scale(1) translateY(0);
+    }
+
+    .popup-icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 1rem;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #7e22ce, #c026d3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      box-shadow: 0 0 24px rgba(192, 38, 211, 0.6);
+      animation: pulseBadge 2s infinite;
+    }
+
+    @keyframes pulseBadge {
+      0%, 100% { box-shadow: 0 0 18px rgba(192, 38, 211, 0.5); }
+      50% { box-shadow: 0 0 32px rgba(232, 121, 249, 0.85); }
+    }
+
+    .popup-modal h2 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 0.5rem;
+    }
+
+    .popup-modal p {
+      font-size: 0.93rem;
+      color: #e2d4f5;
+      line-height: 1.55;
+      margin-bottom: 1.4rem;
+    }
+
+    .popup-close-btn {
+      width: 100%;
+      padding: 0.78rem 1.25rem;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #ffffff;
+      background: linear-gradient(90deg, #6b21a8, #a21caf);
+      border: 1px solid rgba(240, 171, 252, 0.4);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.2s ease;
+    }
+
+    .popup-close-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(192, 38, 211, 0.45);
+    }
+
+    .popup-progress {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 4px;
+      width: 100%;
+      background: linear-gradient(90deg, #9333ea, #e879f9);
+      transform-origin: left;
+    }
+
+    .popup-overlay.show .popup-progress {
+      animation: shrinkProgress 5s linear forwards;
+    }
+
+    @keyframes shrinkProgress {
+      from { transform: scaleX(1); }
+      to { transform: scaleX(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <main class="card">
+   
+    <form id="registrationForm" novalidate>
+      <div class="header">
+        <span class="badge">Coding Academy</span>
+        <h1>Student Registration</h1>
+        <p>Choose your primary track, interests, and experience level to enroll.</p>
+      </div>
+
+      <div class="form-group">
+        <label class="group-label" for="studentName">Student Name</label>
+        <input type="text" id="studentName" name="studentName" placeholder="Enter your full name" autocomplete="name" />
+      </div>
+
+     
+      <div class="form-group">
+        <span class="group-label">Primary Coding Track</span>
+        <div class="options-grid-3">
+          <label class="option-pill" for="coursePython">
+            <input type="radio" id="coursePython" name="course" value="Python" />
+            <span>Python</span>
+          </label>
+          <label class="option-pill" for="courseJavaScript">
+            <input type="radio" id="courseJavaScript" name="course" value="JavaScript" />
+            <span>JavaScript</span>
+          </label>
+          <label class="option-pill" for="courseRoblox">
+            <input type="radio" id="courseRoblox" name="course" value="Roblox" />
+            <span>Roblox</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <span class="group-label">Additional Interests (Optional)</span>
+        <div class="options-grid-2">
+          <label class="option-pill" for="interestGameDev">
+            <input type="checkbox" id="interestGameDev" value="Game Dev" />
+            <span>Game Dev</span>
+          </label>
+          <label class="option-pill" for="interestWebDesign">
+            <input type="checkbox" id="interestWebDesign" value="Web Design" />
+            <span>Web Design</span>
+          </label>
+          <label class="option-pill" for="interestAI">
+            <input type="checkbox" id="interestAI" value="AI & Robotics" />
+            <span>AI &amp; Robotics</span>
+          </label>
+          <label class="option-pill" for="interest3D">
+            <input type="checkbox" id="interest3D" value="3D Modeling" />
+            <span>3D Modeling</span>
+          </label>
+        </div>
+      </div>
+
+      
+      <div class="form-group">
+        <label class="group-label" for="experienceLevel">Experience Level</label>
+        <select id="experienceLevel" name="experienceLevel">
+          <option value="Beginner">Beginner — Just getting started</option>
+          <option value="Intermediate">Intermediate — Built a few projects</option>
+          <option value="Advanced">Advanced — Ready for complex challenges</option>
+        </select>
+      </div>
+
+     
+      <button type="submit">Register</button>
+      <p id="resultArea" role="status" aria-live="polite"></p>
+    </form>
+  </main>
+
+
+  <div id="completePopup" class="popup-overlay" role="dialog" aria-modal="true" aria-labelledby="popupTitle">
+    <div class="popup-modal">
+      <div class="popup-icon" aria-hidden="true">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      </div>
+      <h2 id="popupTitle">Registration Complete!</h2>
+      <p id="popupSummary">Your student registration summary will appear here.</p>
+      <button type="button" id="closePopupBtn" class="popup-close-btn">Awesome, Let's Code!</button>
+      <div class="popup-progress"></div>
+    </div>
+  </div>
+
+  <script>
+    const registrationForm = document.getElementById("registrationForm");
+    const studentNameInput = document.getElementById("studentName");
+    const experienceSelect = document.getElementById("experienceLevel");
+    const resultArea = document.getElementById("resultArea");
+
+   
+    const interestGameDev = document.getElementById("interestGameDev");
+    const interestWebDesign = document.getElementById("interestWebDesign");
+    const interestAI = document.getElementById("interestAI");
+    const interest3D = document.getElementById("interest3D");
+
+  
+    const completePopup = document.getElementById("completePopup");
+    const popupSummary = document.getElementById("popupSummary");
+    const closePopupBtn = document.getElementById("closePopupBtn");
+    let popupTimer = null;
+
+    function openCompletePopup(summaryText) {
+      popupSummary.textContent = summaryText;
+      completePopup.classList.add("show");
+      clearTimeout(popupTimer);
+      popupTimer = setTimeout(closeCompletePopup, 5000);
+    }
+
+    function closeCompletePopup() {
+      completePopup.classList.remove("show");
+      clearTimeout(popupTimer);
+    }
+
+    closePopupBtn.addEventListener("click", closeCompletePopup);
+    completePopup.addEventListener("click", function (event) {
+      if (event.target === completePopup) {
+        closeCompletePopup();
+      }
+    });
+
+   
+    registrationForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+    
+      const cleanName = studentNameInput.value.trim();
+      resultArea.className = "";
+
+      if (cleanName === "") {
+        resultArea.textContent = "Please enter your student name before registering.";
+        resultArea.classList.add("error");
+        return;
+      }
+
+      const selectedCourseRadio = document.querySelector('input[name="course"]:checked');
+
+      if (!selectedCourseRadio) {
+        resultArea.textContent = "Please choose a primary coding track (Python, JavaScript, or Roblox).";
+        resultArea.classList.add("error");
+        return;
+      }
+
+      const chosenCourse = selectedCourseRadio.value;
+
+      
+      const selectedInterests = [];
+
+      if (interestGameDev.checked) {
+        selectedInterests.push(interestGameDev.value);
+      }
+      if (interestWebDesign.checked) {
+        selectedInterests.push(interestWebDesign.value);
+      }
+      if (interestAI.checked) {
+        selectedInterests.push(interestAI.value);
+      }
+      if (interest3D.checked) {
+        selectedInterests.push(interest3D.value);
+      }
+
+      const interestsText = selectedInterests.length > 0
+        ? selectedInterests.join(", ")
+        : "None selected";
+
+     
+      const chosenLevel = experienceSelect.value;
+
+      
+      const summaryMessage = `Welcome, ${cleanName}! You are registered for ${chosenCourse} (${chosenLevel} level). Additional interests: ${interestsText}.`;
+
+      resultArea.textContent = summaryMessage;
+      resultArea.classList.add("success");
+
+    
+      openCompletePopup(summaryMessage);
+    });
+  </script>
+</body>
+</html>
