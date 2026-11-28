@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Pizza Shop</title>
+  <!-- Load Tailwind CSS for modern, responsive styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    /* Custom purple/magenta gradient */
+    .brand-gradient {
+      background: linear-gradient(135deg, #6b21a8, #c026d3, #9333ea, #d946ef, #6b21a8);
+      background-size: 300% 300%;
+      animation: gradientShift 10s ease infinite;
+    }
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Active selected pizza card with gradient surface, glowing border & crisp white text */
+    input[type="radio"]:checked + .pizza-card,
+    label:has(input[type="radio"]:checked) .pizza-card,
+    .pizza-card.is-selected {
+      border-color: #f5d0fe;
+      background: linear-gradient(135deg, #6b21a8, #c026d3, #9333ea, #d946ef, #6b21a8);
+      background-size: 200% 200%;
+      color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(217, 70, 239, 0.35), 0 12px 24px -4px rgba(147, 51, 234, 0.45);
+      transform: translateY(-2px);
+    }
+    input[type="radio"]:checked + .pizza-card .pizza-title,
+    input[type="radio"]:checked + .pizza-card .pizza-desc,
+    input[type="radio"]:checked + .pizza-card .pizza-price,
+    .pizza-card.is-selected .pizza-title,
+    .pizza-card.is-selected .pizza-desc,
+    .pizza-card.is-selected .pizza-price {
+      color: #ffffff;
+    }
+    input[type="radio"]:checked + .pizza-card .pizza-divider,
+    .pizza-card.is-selected .pizza-divider {
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+    input[type="radio"]:checked + .pizza-card .check-badge,
+    .pizza-card.is-selected .check-badge {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Active checked topping pill with gradient surface, glowing border & crisp white text */
+    input[type="checkbox"]:checked + .topping-pill,
+    label:has(input[type="checkbox"]:checked) .topping-pill,
+    .topping-pill.is-selected {
+      border-color: #f5d0fe;
+      background: linear-gradient(135deg, #6b21a8, #c026d3, #9333ea, #d946ef, #6b21a8);
+      background-size: 200% 200%;
+      color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(217, 70, 239, 0.35), 0 10px 20px -3px rgba(147, 51, 234, 0.4);
+      transform: translateY(-1px);
+    }
+    input[type="checkbox"]:checked + .topping-pill .topping-price,
+    .topping-pill.is-selected .topping-price {
+      color: #fae8ff;
+    }
+    input[type="checkbox"]:checked + .topping-pill .topping-check,
+    .topping-pill.is-selected .topping-check {
+      background-color: #ffffff;
+      color: #7e22ce;
+      border-color: #ffffff;
+    }
+
+    /* Active styled size selector with purple-magenta gradient */
+    .size-select-active {
+      border-color: #f5d0fe;
+      background: linear-gradient(135deg, #6b21a8, #c026d3, #9333ea, #d946ef, #6b21a8);
+      background-size: 200% 200%;
+      color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(217, 70, 239, 0.3), 0 8px 18px -4px rgba(147, 51, 234, 0.4);
+    }
+    .size-select-active option {
+      background-color: #3b0764;
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body class="brand-gradient text-stone-800 min-h-screen py-8 px-4 sm:px-6 lg:px-8 flex flex-col items-center">
+
+  <!-- Main Glass Container -->
+  <div class="w-full max-w-2xl bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl overflow-hidden border border-white/40">
+    
+    <!-- Header Banner -->
+    <header class="brand-gradient text-white p-6 sm:p-8 text-center relative overflow-hidden">
+      <div class="relative z-10">
+        <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-white/20 backdrop-blur-sm text-3xl mb-3 shadow-inner">
+          🍕
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">My Pizza Shop</h1>
+        <p class="text-fuchsia-100 text-sm sm:text-base mt-1 font-medium">Freshly baked to order • Customize your slice</p>
+      </div>
+    </header>
+
+    <!-- Main Form Section -->
+    <main class="p-6 sm:p-8">
+      <form id="pizzaForm" class="space-y-7" novalidate>
+        
+        <!-- Customer Name Input -->
+        <div>
+          <label for="customerName" class="block text-sm font-bold text-stone-700 uppercase tracking-wider mb-2">
+            1. Customer Name <span class="text-fuchsia-600">*</span>
+          </label>
+          <input 
+            type="text" 
+            id="customerName" 
+            placeholder="Enter your name (e.g., Alex)" 
+            class="w-full px-4 py-3.5 rounded-xl border border-stone-300 bg-stone-50 text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-purple-600 focus:border-purple-600 focus:bg-white transition text-base"
+            required
+          >
+        </div>
+
+        <!-- Choose One Pizza (Radio Buttons) -->
+        <div>
+          <span class="block text-sm font-bold text-stone-700 uppercase tracking-wider mb-3">
+            2. Choose Your Pizza (Select One)
+          </span>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            
+            <!-- Margherita Option (Default Checked) -->
+            <label class="cursor-pointer relative block">
+              <input type="radio" name="pizza" value="Margherita" class="sr-only" checked>
+              <div class="pizza-card is-selected h-full p-4 rounded-2xl border-2 border-purple-100 bg-white hover:border-purple-400 transition-all duration-200 flex flex-col justify-between relative">
+                <span class="check-badge opacity-100 scale-100 transition-all duration-200 absolute top-3 right-3 inline-flex items-center justify-center w-6 h-6 rounded-full bg-white text-purple-700 text-xs font-extrabold shadow">
+                  ✓
+                </span>
+                <div>
+                  <div class="text-2xl mb-1">🧀</div>
+                  <div class="pizza-title font-bold text-stone-900">Margherita</div>
+                  <p class="pizza-desc text-xs text-stone-500 mt-1">Classic tomato sauce, fresh mozzarella & basil</p>
+                </div>
+                <div class="pizza-divider mt-3 pt-2 border-t border-stone-100 pizza-price font-extrabold text-purple-700 text-sm">
+                  150 THB
+                </div>
+              </div>
+            </label>
+
+            <!-- Pepperoni Option -->
+            <label class="cursor-pointer relative block">
+              <input type="radio" name="pizza" value="Pepperoni" class="sr-only">
+              <div class="pizza-card h-full p-4 rounded-2xl border-2 border-purple-100 bg-white hover:border-purple-400 transition-all duration-200 flex flex-col justify-between relative">
+                <span class="check-badge opacity-0 scale-75 transition-all duration-200 absolute top-3 right-3 inline-flex items-center justify-center w-6 h-6 rounded-full bg-white text-purple-700 text-xs font-extrabold shadow">
+                  ✓
+                </span>
+                <div>
+                  <div class="text-2xl mb-1">🍕</div>
+                  <div class="pizza-title font-bold text-stone-900">Pepperoni</div>
+                  <p class="pizza-desc text-xs text-stone-500 mt-1">Crispy spiced pepperoni slices & melted cheese</p>
+                </div>
+                <div class="pizza-divider mt-3 pt-2 border-t border-stone-100 pizza-price font-extrabold text-purple-700 text-sm">
+                  180 THB
+                </div>
+              </div>
+            </label>
+
+            <!-- Hawaiian Option -->
+            <label class="cursor-pointer relative block">
+              <input type="radio" name="pizza" value="Hawaiian" class="sr-only">
+              <div class="pizza-card h-full p-4 rounded-2xl border-2 border-purple-100 bg-white hover:border-purple-400 transition-all duration-200 flex flex-col justify-between relative">
+                <span class="check-badge opacity-0 scale-75 transition-all duration-200 absolute top-3 right-3 inline-flex items-center justify-center w-6 h-6 rounded-full bg-white text-purple-700 text-xs font-extrabold shadow">
+                  ✓
+                </span>
+                <div>
+                  <div class="text-2xl mb-1">🍍</div>
+                  <div class="pizza-title font-bold text-stone-900">Hawaiian</div>
+                  <p class="pizza-desc text-xs text-stone-500 mt-1">Sweet pineapple chunks, smoky ham & mozzarella</p>
+                </div>
+                <div class="pizza-divider mt-3 pt-2 border-t border-stone-100 pizza-price font-extrabold text-purple-700 text-sm">
+                  170 THB
+                </div>
+              </div>
+            </label>
+
+          </div>
+        </div>
+
+        <!-- Extra Toppings (Checkboxes) -->
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="block text-sm font-bold text-stone-700 uppercase tracking-wider">
+              3. Extra Toppings
+            </span>
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-fuchsia-100 text-fuchsia-800">
+              +20 THB each • Sausage +100 THB
+            </span>
+          </div>
+          
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- Extra Cheese -->
+            <label class="cursor-pointer block">
+              <input type="checkbox" id="topCheese" value="Extra Cheese" class="sr-only">
+              <div class="topping-pill p-3.5 rounded-xl border-2 border-purple-100 bg-white hover:border-fuchsia-400 transition-all duration-200 flex items-center justify-between font-semibold text-sm text-stone-700">
+                <span class="flex items-center gap-2.5">
+                  <span class="topping-check inline-flex items-center justify-center w-5 h-5 rounded-md border-2 border-purple-300 text-transparent text-xs font-extrabold transition-colors">✓</span>
+                  <span>🧀 Extra Cheese</span>
+                </span>
+                <span class="topping-price text-xs font-bold text-purple-600">+20 THB</span>
+              </div>
+            </label>
+
+            <!-- Mushrooms -->
+            <label class="cursor-pointer block">
+              <input type="checkbox" id="topMushrooms" value="Mushrooms" class="sr-only">
+              <div class="topping-pill p-3.5 rounded-xl border-2 border-purple-100 bg-white hover:border-fuchsia-400 transition-all duration-200 flex items-center justify-between font-semibold text-sm text-stone-700">
+                <span class="flex items-center gap-2.5">
+                  <span class="topping-check inline-flex items-center justify-center w-5 h-5 rounded-md border-2 border-purple-300 text-transparent text-xs font-extrabold transition-colors">✓</span>
+                  <span>🍄 Mushrooms</span>
+                </span>
+                <span class="topping-price text-xs font-bold text-purple-600">+20 THB</span>
+              </div>
+            </label>
+
+            <!-- Olives -->
+            <label class="cursor-pointer block">
+              <input type="checkbox" id="topOlives" value="Olives" class="sr-only">
+              <div class="topping-pill p-3.5 rounded-xl border-2 border-purple-100 bg-white hover:border-fuchsia-400 transition-all duration-200 flex items-center justify-between font-semibold text-sm text-stone-700">
+                <span class="flex items-center gap-2.5">
+                  <span class="topping-check inline-flex items-center justify-center w-5 h-5 rounded-md border-2 border-purple-300 text-transparent text-xs font-extrabold transition-colors">✓</span>
+                  <span>🫒 Olives</span>
+                </span>
+                <span class="topping-price text-xs font-bold text-purple-600">+20 THB</span>
+              </div>
+            </label>
+
+            <!-- Bacon -->
+            <label class="cursor-pointer block">
+              <input type="checkbox" id="topBacon" value="Bacon" class="sr-only">
+              <div class="topping-pill p-3.5 rounded-xl border-2 border-purple-100 bg-white hover:border-fuchsia-400 transition-all duration-200 flex items-center justify-between font-semibold text-sm text-stone-700">
+                <span class="flex items-center gap-2.5">
+                  <span class="topping-check inline-flex items-center justify-center w-5 h-5 rounded-md border-2 border-purple-300 text-transparent text-xs font-extrabold transition-colors">✓</span>
+                  <span>🥓 Bacon</span>
+                </span>
+                <span class="topping-price text-xs font-bold text-purple-600">+20 THB</span>
+              </div>
+            </label>
+
+            <!-- Extra Large Sausage -->
+            <label class="cursor-pointer block sm:col-span-2">
+              <input type="checkbox" id="topSausage" value="Extra Large Sausage" class="sr-only">
+              <div class="topping-pill p-3.5 rounded-xl border-2 border-purple-100 bg-white hover:border-fuchsia-400 transition-all duration-200 flex items-center justify-between font-semibold text-sm text-stone-700">
+                <span class="flex items-center gap-2.5">
+                  <span class="topping-check inline-flex items-center justify-center w-5 h-5 rounded-md border-2 border-purple-300 text-transparent text-xs font-extrabold transition-colors">✓</span>
+                  <span>🌭 Extra Large Sausage</span>
+                </span>
+                <span class="topping-price text-xs font-bold text-purple-600">+100 THB</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Select Pizza Size (Dropdown) -->
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <label for="pizzaSize" class="block text-sm font-bold text-stone-700 uppercase tracking-wider">
+              4. Select Pizza Size
+            </label>
+            <span id="sizeBadge" class="text-xs font-bold px-2.5 py-1 rounded-full brand-gradient text-white shadow-sm">
+              Selected: Medium (+50 THB)
+            </span>
+          </div>
+          <div class="relative">
+            <select 
+              id="pizzaSize" 
+              class="size-select-active w-full appearance-none px-4 py-3.5 rounded-xl border-2 font-bold focus:outline-none focus:ring-2 focus:ring-fuchsia-400 transition-all duration-200 cursor-pointer"
+            >
+              <option value="Small">Small (+0 THB)</option>
+              <option value="Medium" selected>Medium (+50 THB)</option>
+              <option value="Large">Large (+100 THB)</option>
+            </select>
+            <!-- Custom Dropdown Chevron -->
+            <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-white">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Buttons: Submit & Reset -->
+        <div class="pt-2 flex flex-col sm:flex-row gap-3">
+          <button 
+            type="submit" 
+            class="flex-1 brand-gradient hover:opacity-95 text-white font-bold py-4 px-6 rounded-xl shadow-lg shadow-purple-700/25 transition transform active:scale-[0.99] text-base cursor-pointer"
+          >
+            Place Order
+          </button>
+          <button 
+            type="button" 
+            id="resetBtn" 
+            class="sm:w-auto bg-purple-100 hover:bg-purple-200 active:bg-purple-300 text-purple-900 font-semibold py-4 px-6 rounded-xl transition text-base cursor-pointer"
+          >
+            Reset Order
+          </button>
+        </div>
+      </form>
+
+      <!-- Order Summary & Error Display Area -->
+      <div id="resultContainer" class="mt-8 hidden">
+        <!-- Validation Error Alert -->
+        <div id="errorBox" class="hidden p-4 rounded-2xl bg-red-50 border border-red-200 text-red-700 flex items-center gap-3">
+          <span class="text-xl">⚠️</span>
+          <p id="errorMessage" class="font-semibold text-sm"></p>
+        </div>
+
+        <!-- Itemized Order Summary Receipt with Brand Gradient Frame -->
+        <div id="orderSummaryCard" class="hidden p-1.5 rounded-3xl brand-gradient shadow-xl shadow-purple-900/20">
+          <div class="bg-white/95 backdrop-blur-sm p-5 sm:p-6 rounded-[20px] space-y-4">
+            <div class="flex items-center justify-between border-b border-purple-100 pb-3">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-widest text-fuchsia-600">Order Confirmed</span>
+                <h2 class="text-xl font-extrabold text-stone-900">Order Summary</h2>
+              </div>
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl brand-gradient text-white text-xl shadow">🧾</span>
+            </div>
+
+            <!-- Itemized Details -->
+            <p id="orderSummary" class="space-y-2.5 text-sm text-stone-700"></p>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+    // Select DOM elements
+    const pizzaForm = document.getElementById("pizzaForm");
+    const customerNameInput = document.getElementById("customerName");
+    const pizzaSizeSelect = document.getElementById("pizzaSize");
+    const sizeBadge = document.getElementById("sizeBadge");
+    const resetBtn = document.getElementById("resetBtn");
+
+    const resultContainer = document.getElementById("resultContainer");
+    const errorBox = document.getElementById("errorBox");
+    const errorMessage = document.getElementById("errorMessage");
+    const orderSummaryCard = document.getElementById("orderSummaryCard");
+    const orderSummary = document.getElementById("orderSummary");
+
+    const pizzaRadios = document.querySelectorAll('input[name="pizza"]');
+    const toppingCheckboxes = document.querySelectorAll('input[type="checkbox"]');
+
+    // Sync active visual highlight classes for pizza cards, toppings, and size selector
+    function updateSelectionHighlights() {
+      pizzaRadios.forEach(radio => {
+        const card = radio.nextElementSibling;
+        if (card) {
+          card.classList.toggle("is-selected", radio.checked);
+        }
+      });
+
+      toppingCheckboxes.forEach(checkbox => {
+        const pill = checkbox.nextElementSibling;
+        if (pill) {
+          pill.classList.toggle("is-selected", checkbox.checked);
+        }
+      });
+
+      const selectedOption = pizzaSizeSelect.options[pizzaSizeSelect.selectedIndex];
+      if (selectedOption && sizeBadge) {
+        sizeBadge.textContent = `Selected: ${selectedOption.textContent}`;
+      }
+      pizzaSizeSelect.classList.add("size-select-active");
+    }
+
+    // Attach change listeners so every selection lights up immediately on click
+    pizzaRadios.forEach(radio => {
+      radio.addEventListener("change", updateSelectionHighlights);
+    });
+
+    toppingCheckboxes.forEach(checkbox => {
+      checkbox.addEventListener("change", updateSelectionHighlights);
+    });
+
+    pizzaSizeSelect.addEventListener("change", updateSelectionHighlights);
+
+    // Initialize visual highlight state on load
+    updateSelectionHighlights();
+
+    // Listen for form submission
+    pizzaForm.addEventListener("submit", function (event) {
+      // Prevent default browser page reload
+      event.preventDefault();
+
+      // Validate Customer Name (reject blank or whitespace-only)
+      const customerName = customerNameInput.value.trim();
+      if (customerName === "") {
+        resultContainer.classList.remove("hidden");
+        orderSummaryCard.classList.add("hidden");
+        errorBox.classList.remove("hidden");
+        errorMessage.textContent = "Please enter your name before placing an order.";
+        customerNameInput.focus();
+        return;
+      }
+
+      // Read Selected Pizza (Radio Button)
+      const selectedPizzaRadio = document.querySelector('input[name="pizza"]:checked');
+      const selectedPizza = selectedPizzaRadio ? selectedPizzaRadio.value : "Margherita";
+
+      // Gather Selected Toppings (Checkboxes) and Calculate Toppings Cost
+      const toppings = [];
+      let toppingsCost = 0;
+
+      const topCheese = document.getElementById("topCheese");
+      const topMushrooms = document.getElementById("topMushrooms");
+      const topOlives = document.getElementById("topOlives");
+      const topBacon = document.getElementById("topBacon");
+      const topSausage = document.getElementById("topSausage");
+
+      if (topCheese.checked) {
+        toppings.push(topCheese.value);
+        toppingsCost += 20;
+      }
+      if (topMushrooms.checked) {
+        toppings.push(topMushrooms.value);
+        toppingsCost += 20;
+      }
+      if (topOlives.checked) {
+        toppings.push(topOlives.value);
+        toppingsCost += 20;
+      }
+      if (topBacon.checked) {
+        toppings.push(topBacon.value);
+        toppingsCost += 20;
+      }
+      if (topSausage.checked) {
+        toppings.push(topSausage.value);
+        toppingsCost += 100;
+      }
+
+      // Read Selected Size (Dropdown)
+      const selectedSize = pizzaSizeSelect.value;
+
+      // Calculate Base Price and Size Surcharge
+      let basePrice = 0;
+      if (selectedPizza === "Margherita") {
+        basePrice = 150;
+      } else if (selectedPizza === "Pepperoni") {
+        basePrice = 180;
+      } else if (selectedPizza === "Hawaiian") {
+        basePrice = 170;
+      }
+
+      let sizeSurcharge = 0;
+      if (selectedSize === "Small") {
+        sizeSurcharge = 0;
+      } else if (selectedSize === "Medium") {
+        sizeSurcharge = 50;
+      } else if (selectedSize === "Large") {
+        sizeSurcharge = 100;
+      }
+
+      // Final Total Formula
+      const totalPrice = basePrice + sizeSurcharge + toppingsCost;
+
+      // Format toppings text ('None' if empty)
+      const toppingsDisplay = toppings.length > 0 ? toppings.join(", ") : "None";
+
+      // Debug log to Console
+      console.log({
+        customerName,
+        selectedPizza,
+        basePrice,
+        selectedSize,
+        sizeSurcharge,
+        toppings,
+        toppingsCost,
+        totalPrice
+      });
+
+      // Display Itemized Order Summary
+      resultContainer.classList.remove("hidden");
+      errorBox.classList.add("hidden");
+      orderSummaryCard.classList.remove("hidden");
+
+      // Clear previous summary safely and build structured receipt lines
+      orderSummary.textContent = "";
+
+      const summaryRows = [
+        { label: "Customer Name:", value: customerName },
+        { label: "Pizza:", value: `${selectedPizza} (${basePrice} THB)` },
+        { label: "Size:", value: `${selectedSize} (+${sizeSurcharge} THB)` },
+        { label: "Extra Toppings:", value: `${toppingsDisplay} (+${toppingsCost} THB)` }
+      ];
+
+      summaryRows.forEach(row => {
+        const rowDiv = document.createElement("div");
+        rowDiv.className = "flex justify-between items-start gap-4";
+
+        const labelSpan = document.createElement("span");
+        labelSpan.className = "text-stone-500 font-medium";
+        labelSpan.textContent = row.label;
+
+        const valueSpan = document.createElement("span");
+        valueSpan.className = "font-semibold text-stone-900 text-right";
+        valueSpan.textContent = row.value;
+
+        rowDiv.appendChild(labelSpan);
+        rowDiv.appendChild(valueSpan);
+        orderSummary.appendChild(rowDiv);
+      });
+
+      // Total Price Footer Row
+      const totalDiv = document.createElement("div");
+      totalDiv.className = "pt-3 mt-3 border-t border-purple-200 flex justify-between items-center";
+
+      const totalLabel = document.createElement("span");
+      totalLabel.className = "text-base font-bold text-stone-800";
+      totalLabel.textContent = "Total Price:";
+
+      const totalValue = document.createElement("span");
+      totalValue.className = "text-2xl font-extrabold text-purple-700";
+      totalValue.textContent = `${totalPrice} THB`;
+
+      totalDiv.appendChild(totalLabel);
+      totalDiv.appendChild(totalValue);
+      orderSummary.appendChild(totalDiv);
+    });
+
+    // Reset Order Button
+    resetBtn.addEventListener("click", function () {
+      pizzaForm.reset();
+      updateSelectionHighlights();
+      orderSummary.textContent = "";
+      errorMessage.textContent = "";
+      resultContainer.classList.add("hidden");
+      errorBox.classList.add("hidden");
+      orderSummaryCard.classList.add("hidden");
+    });
+  </script>
+</body>
+</html>
